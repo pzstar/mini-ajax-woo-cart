@@ -270,17 +270,11 @@ if (!class_exists('MAJC_Backend')) {
         }
 
         function doc_custom_script() {
-            $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-            $cart_screen = $screen && 'ultimate-woo-cart' === $screen->post_type && in_array($screen->base, array('edit', 'post'), true);
             ?>
             <script type="text/javascript">
                 jQuery(function ($) {
                     var docsUrl = <?php echo wp_json_encode(self::DOCS_URL); ?>;
                     $("ul#adminmenu a[href='" + docsUrl + "']").attr({target: '_blank', rel: 'noopener'});
-                    <?php if ($cart_screen) { ?>
-                        // Beside Add New on the cart list and the cart editor.
-                        $('.wrap .page-title-action').first().after($('<a class="page-title-action" target="_blank" rel="noopener"></a>').attr('href', docsUrl).text(<?php echo wp_json_encode(__('Documentation', 'mini-ajax-cart')); ?>));
-                    <?php } ?>
                 });
             </script>
             <?php
