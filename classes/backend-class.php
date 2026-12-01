@@ -15,7 +15,7 @@ if (!class_exists('MAJC_Backend')) {
             add_action('save_post', array($this, 'save_metabox_settings'));
             add_action('wp_loaded', array($this, 'admin_notice'), 20);
             add_action('admin_init', array($this, 'welcome_init'));
-            add_action('admin_menu', array($this, 'add_external_doc_submenu'));
+            add_action('admin_menu', array($this, 'add_external_doc_submenu'), 8);
             add_action('admin_head', array($this, 'doc_custom_script'));
         }
 
